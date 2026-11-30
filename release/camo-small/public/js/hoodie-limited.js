@@ -4,9 +4,14 @@
   const summary = document.querySelector('#drop-countdown');
   const status = document.querySelector('#form-status');
   const options = Array.from(form.elements.size.options).filter(o => o.value);
-  const smallNote = document.querySelector('#small-preorder-note');
-  const showSmallNote = () => { smallNote.hidden = form.elements.size.value !== 'S'; };
-  form.elements.size.addEventListener('change', showSmallNote);
+  const timingNote = document.querySelector('#reservation-timing-note');
+  const smallNote = document.querySelector('#small-shipping-note');
+  const showTimingNote = () => {
+    const size = form.elements.size.value;
+    smallNote.hidden = size !== 'S';
+    timingNote.hidden = !size;
+  };
+  form.elements.size.addEventListener('change', showTimingNote);
   let pending = false, ready = false, uncertain = false;
   async function refresh() {
     ready = false;
@@ -30,7 +35,7 @@
     } catch {
       summary.textContent = 'Can’t check availability right now';
     }
-    showSmallNote();
+    showTimingNote();
     submit.disabled = !ready || pending || uncertain;
   }
   form.addEventListener('submit', async event => {
